@@ -19,3 +19,27 @@ And ninguna alerta se pierde durante el procesamiento
 
 Resultado esperado:
 Que el sistema mantenga una baja latencia ante múltiples eventos de riesgo, garantizando la emisión oportuna de las alertas y evitando posibles pérdidas de información.
+
+
+SEGUNDA REVISIÓN DE PRUEBAS DE ACEPTACIÓN
+
+Archivo revisado: HU-02.feature
+
+Descripción de la revisión:
+Se identificó que los escenarios existentes consideran la disminución prolongada de la fuerza de agarre del volante como un indicador de posible fatiga. Sin embargo, no se contempla una disminución temporal que se recupera antes de los 10 segundos establecidos.
+
+Propuesta de mejora:
+Incorporar un escenario adicional de prueba que permita verificar que el sistema no genere indicadores de fatiga ante disminuciones momentáneas de la fuerza de agarre.
+
+Escenario Gherkin propuesto:
+
+@AT-02-4
+Scenario: Validacion de disminucion temporal de la fuerza de agarre
+Given el sistema cuenta con una linea base de fuerza de agarre del conductor
+When la fuerza de agarre disminuye un 25 % durante 5 segundos
+And la fuerza de agarre retorna a su linea base
+Then el sistema no genera un indicador de posible fatiga del canal del volante
+And el sistema continua monitoreando las variables del volante
+
+Resultado esperado:
+Reducir la generación de falsos indicadores de fatiga ante variaciones temporales de la fuerza de agarre, mejorando la confiabilidad del sistema de monitoreo.
