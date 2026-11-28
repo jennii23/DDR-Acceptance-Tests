@@ -1,0 +1,21 @@
+Nombre completo: Cristian Daniel Leon Segura
+
+Archivo revisado: HU-NF-01.feature
+
+Descripción de la revisión:
+Se identificó que los escenarios existentes evalúan el tiempo de emisión de una alerta, pero no consideran la detección simultánea de varios eventos de riesgo.
+
+Propuesta de mejora:
+Incorporar un escenario adicional de prueba que permita verificar el rendimiento del sistema cuando se generan varias alertas al mismo tiempo.
+
+Escenario Gherkin propuesto:
+
+@AT-NF01-3
+Scenario: Rendimiento ante alertas simultaneas
+Given el sistema detecta multiples eventos de riesgo alto
+When el sistema procesa las alertas simultaneamente
+Then cada alerta se emite en un maximo de 2 segundos desde su deteccion
+And ninguna alerta se pierde durante el procesamiento
+
+Resultado esperado:
+Que el sistema mantenga una baja latencia ante múltiples eventos de riesgo, garantizando la emisión oportuna de las alertas y evitando posibles pérdidas de información.
