@@ -1,6 +1,5 @@
 DDR · Pruebas de aceptación en Gherkin
 Archivos derivados del apartado 4.1 del Cuarto Avance
-(Ingeniería de Requisitos, UPC 202620).
 
 Contenido: historias de las épicas EP-01 y EP-02 y cuatro historias
 no funcionales (HU-NF-01, HU-NF-02, HU-NF-04 y HU-NF-05). En total son 9 archivos y 23 casos.
